@@ -17,6 +17,18 @@
   🌸 <a href="docs/index.html">Browse the PADAGONIA website source</a> 🌸
 </p>
 
+## Try a small local graph
+
+Run these from the repository checkout with a supported Rust toolchain. The first command generates **synthetic** data; the second verifies that Padagonia can reopen it.
+
+```sh
+cargo run -- ingest --nodes 100 --edges 300 --seed 1 --out /tmp/padagonia-demo.pad
+cargo run -- load --in /tmp/padagonia-demo.pad
+cargo run -- bfs --in /tmp/padagonia-demo.pad --start 0 --depth 2
+```
+
+For authored data, start with the [HTTP contract](docs/openapi.json) and [operations guide](docs/operations.md). See [what is and is not guaranteed](docs/sota-assessment.md) before using this as a production datastore.
+
 ## Features
 
 - Interned ontology (labels, relations, property keys) for compact storage.
